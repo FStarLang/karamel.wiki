@@ -4,7 +4,7 @@ In C, the `const` qualifier turns an *lvalue* into a *non-modifiable lvalue*. Th
 
 There are three ways we can derive `const` from the F\* semantics.
 
-**Non-mutable values**
+### 1) Non-mutable values
 
 F\* does not have mutable values; that is, `let x = 1` can always be converted to `const int x = 1`. Similarly, `let f (x: Buffer.buffer int)` can always be converted to `void f(int *const x)`. Note the placement of the `const` qualifier: it means that `x` itself will not be mutated (via, say, `x = malloc(...)`), but says nothing about whether we're going to modify the contents of the pointed-to buffer. Note: this is equivalent to `void f(int x[const])`.
 
@@ -14,7 +14,7 @@ Digression: mutable values may appear because
 - `let mutable` (currently unused)
 - internal KreMLin transformations (expression-to-statement)
 
-**modifies-clauses**
+### 2) modifies-clauses
 
 Consider:
 
@@ -37,7 +37,7 @@ That is, the buffer is taken to be "immutable" (in the F* sense of the term), i.
 
 Unclear what the performance gains are.
 
-**immutable buffers**
+### 3) Immutable buffers
 
 If we had immutable buffers, then we could derive const-ness like above directly from the type. For instance, a `p: ibuffer int` would **always** be `const int *p` no matter what. This would allow marking constants at top-level as `const`, i.e. turning:
 
