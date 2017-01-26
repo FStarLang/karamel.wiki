@@ -8,7 +8,7 @@ There are three ways we can derive `const` from the F\* semantics.
 
 F\* does not have mutable values; that is, `let x = 1` can always be converted to `const int x = 1`. Similarly, `let f (x: Buffer.buffer int)` can always be converted to `void f(int *const x)`. Note the placement of the `const` qualifier: it means that `x` itself will not be mutated (via, say, `x = malloc(...)`), but says nothing about whether we're going to modify the contents of the pointed-to buffer. Note: this is equivalent to `void f(int x[const])`.
 
-We could use the same reasoning to mark inner fields of structs as const, too. We never mutate struct fields directly because F* doesn't support it (yet). Dafny-generated code requires on this, though.
+We could use the same reasoning to mark inner fields of structs as const, too. We never mutate struct fields directly because F* doesn't support it (yet). Dafny-generated code relies on this, though.
 
 Important note: in C *array declarations*, the `const` qualifier is implicit. This means that `let x = Buffer.create 2 0` is translated as `int x[2] = { 0 }` and `x` is implicitly `const`. If you try `x = malloc(...)`, this is a compiler error. `const int x[2] = { 0 }` has a different meaning and means that the pointed-to elements are `const`, i.e. you cannot modify elements anymore via `x[0] = 1`.
 
