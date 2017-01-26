@@ -10,6 +10,10 @@ F\* does not have mutable values; that is, `let x = 1` can always be converted t
 
 Important note: in C *array declarations*, the `const` qualifier is implicit. This means that `let x = Buffer.create 2 0` is translated as `int x[2] = { 0 }` and `x` is implicitly `const`. If you try `x = malloc(...)`, this is a compiler error. `const int x[2] = { 0 }` has a different meaning and means that the pointed-to elements are `const`, i.e. you cannot modify elements anymore via `x[0] = 1`.
 
+Digression: mutable values may appear because
+- `let mutable` (currently unused)
+- internal KreMLin transformations (expression-to-statement)
+
 **modifies-clauses**
 
 Consider:
