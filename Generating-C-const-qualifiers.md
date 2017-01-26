@@ -14,7 +14,7 @@ Digression: mutable values may appear because
 - `let mutable` (currently unused)
 - internal KreMLin transformations (expression-to-statement)
 
-### 2) modifies-clauses
+### 2) modifies-clauses on function parameters
 
 Consider:
 
@@ -51,7 +51,7 @@ into
 const int x[] = { 1, 2 }
 ```
 
-The first method would only allow writing:
+Conversely, 1) would only allow writing:
 
 ```
 int *const x = { 1, 2 }
@@ -59,4 +59,4 @@ int *const x = { 1, 2 }
 
 (this is not what we want)
 
-and the second method doesn't help (we have no modifies clauses at the level of an F\* module).
+and 2) doesn't help (we have no modifies clauses at the level of an F\* module).
