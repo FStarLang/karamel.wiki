@@ -1,2 +1,2 @@
 Some design notes...
-- [Generating C const qualifiers]
+- [[Generating C const qualifiers]]
