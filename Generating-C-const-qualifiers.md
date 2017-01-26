@@ -37,6 +37,8 @@ That is, the buffer is taken to be "immutable" (in the F* sense of the term), i.
 
 Unclear what the performance gains are.
 
+Note: if we carry over `modifies` clauses, then carrying over `disjoint` clauses would also allow using `restrict`, another C type qualifier like `const`.
+
 ### 3) Immutable buffers
 
 If we had immutable buffers, then we could derive const-ness like above directly from the type. For instance, a `p: ibuffer int` would **always** be `const int *p` no matter what. This would allow marking constants at top-level as `const`, i.e. turning:
