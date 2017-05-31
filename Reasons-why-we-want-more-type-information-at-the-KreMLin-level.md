@@ -8,3 +8,5 @@ let f (l: UInt32.t) (b: buffer a{length b = l})
 ```
 
 need to figure out what's Ghost (can't be compiled) and what's Tot (can be compiled)...?
+
+- Do we get anything from using `f (int x[32])` beyond documentation purposes?
