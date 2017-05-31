@@ -1,0 +1,2 @@
+- More symbolic evaluations; currently, this must go https://github.com/FStarLang/kremlin/blob/399c44be89ffe70df4a5dce78a04625afd67725e/src/Simplify.ml#L1093
+- Removal of erased arguments?
